@@ -1,0 +1,1300 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Урок 3 • Розв’язування задач. Самостійна робота 3 (Фізика 8 клас)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Roboto+Mono:wght@500;700&display=swap" rel="stylesheet">
+
+    <!-- MathJax для чіткого відображення фізичних формул, індексів та дробів -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true
+            },
+            svg: { fontCache: 'global' }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+    <style>
+        /* Великий базовий шрифт для максимальної зручності читання на екрані та інтерактивній дошці */
+        html {
+            font-size: 17px;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f1f5f9;
+            color: #0f172a;
+        }
+        .font-mono { font-family: 'Roboto Mono', monospace; }
+
+        .physics-board {
+            background: #ffffff;
+            border: 2px solid #cbd5e1;
+            box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.06);
+        }
+
+        /* Зошитова сітка в клітинку для карток формул */
+        .notebook-grid {
+            background-size: 28px 28px;
+            background-image:
+                linear-gradient(to right, #cbd5e1 1px, transparent 1px),
+                linear-gradient(to bottom, #cbd5e1 1px, transparent 1px);
+            border: 1px solid #94a3b8;
+        }
+
+        /* Поля для введення відповідей */
+        .input-box {
+            border-bottom: 4px solid #0284c7;
+            background-color: #f0f9ff;
+            color: #0c4a6e;
+            font-weight: 900;
+            padding: 8px 12px;
+            text-align: center;
+            outline: none;
+            border-radius: 12px 12px 0 0;
+            transition: all 0.2s;
+        }
+        .input-box:focus {
+            background-color: #e0f2fe;
+            border-bottom-color: #0369a1;
+        }
+
+        /* Зручний помітний скролбар */
+        ::-webkit-scrollbar { width: 14px; height: 14px; }
+        ::-webkit-scrollbar-track { background: #e2e8f0; border-radius: 7px; }
+        ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 7px; border: 3px solid #e2e8f0; }
+        ::-webkit-scrollbar-thumb:hover { background: #64748b; }
+
+        .btn-interactive {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .btn-interactive:hover { transform: translateY(-2px); }
+        .btn-interactive:active { transform: translateY(0); }
+    </style>
+</head>
+<body class="w-screen h-screen flex flex-col overflow-hidden bg-slate-100 select-none">
+
+    <!-- ШАПКА УРОКУ ЗА ЗРАЗКОМ ЗОШИТА (Урок 3) -->
+    <header class="bg-white border-b-4 border-double border-slate-800 px-3 sm:px-6 md:px-8 py-3 flex items-center justify-between gap-3 shrink-0 shadow-sm z-20">
+        <div class="flex items-center gap-3 md:gap-5 min-w-0">
+            <!-- Рамка УРОК 3 зліва, як на скріншоті 1 -->
+            <div class="border-4 border-slate-900 px-3 py-1.5 rounded-xl bg-white flex flex-col items-center justify-center min-w-[74px] sm:min-w-[86px] shrink-0">
+                <span class="text-xs sm:text-sm font-black text-slate-800 uppercase tracking-wider leading-none">Урок</span>
+                <span class="text-3xl sm:text-4xl font-black text-slate-900 leading-none mt-1">3</span>
+            </div>
+
+            <div class="min-w-0">
+                <h1 class="text-lg sm:text-2xl md:text-4xl font-black text-slate-900 tracking-tight leading-tight">
+                    Розв’язування задач. Самостійна робота 3
+                </h1>
+                <p class="text-xs sm:text-base md:text-lg text-slate-600 font-bold mt-0.5">
+                    Фізика 8 клас • Теплові явища • Інтерактивний робочий зошит
+                </p>
+            </div>
+        </div>
+
+        <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+            <!-- Регулятор масштабу шрифту для зручності на дошці, ноутбуці чи планшеті -->
+            <div class="flex items-center bg-slate-100 border-2 border-slate-300 rounded-xl p-1 gap-0.5 sm:gap-1" title="Змінити розмір шрифту">
+                <button onclick="changeFontSize(-1)" class="px-2 sm:px-2.5 py-1.5 rounded-lg hover:bg-white font-black text-slate-800 text-base sm:text-lg transition" aria-label="Зменшити шрифт">A−</button>
+                <button onclick="resetFontSize()" class="hidden sm:inline-block px-2 py-1.5 rounded-lg hover:bg-white font-extrabold text-slate-600 text-sm transition" aria-label="Стандартний шрифт">100%</button>
+                <button onclick="changeFontSize(1)" class="px-2 sm:px-2.5 py-1.5 rounded-lg hover:bg-white font-black text-slate-800 text-base sm:text-lg transition" aria-label="Збільшити шрифт">A+</button>
+            </div>
+
+            <!-- Логотип атома справа, як на скріншоті 1 -->
+            <div class="hidden lg:flex items-center justify-center w-14 h-14 rounded-2xl bg-white border-2 border-slate-900 text-slate-900 shrink-0">
+                <svg viewBox="0 0 100 100" class="w-11 h-11">
+                    <circle cx="50" cy="50" r="10" fill="currentColor"/>
+                    <ellipse cx="50" cy="50" rx="42" ry="16" fill="none" stroke="currentColor" stroke-width="4" transform="rotate(0 50 50)"/>
+                    <ellipse cx="50" cy="50" rx="42" ry="16" fill="none" stroke="currentColor" stroke-width="4" transform="rotate(60 50 50)"/>
+                    <ellipse cx="50" cy="50" rx="42" ry="16" fill="none" stroke="currentColor" stroke-width="4" transform="rotate(120 50 50)"/>
+                </svg>
+            </div>
+
+            <button onclick="toggleFullscreen()" class="p-2.5 sm:p-3 text-slate-700 hover:text-slate-900 bg-slate-100 hover:bg-slate-200 rounded-xl transition border-2 border-slate-300" title="На весь екран">
+                <i class="fas fa-expand text-base sm:text-xl"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- НАВІГАЦІЯ ПО ЗАВДАННЯХ УРОКУ -->
+    <nav class="bg-white/95 border-b border-slate-300 px-3 sm:px-6 md:px-8 py-2.5 flex items-center gap-2 overflow-x-auto shrink-0 z-10">
+        <span class="text-sm sm:text-base font-extrabold text-slate-500 mr-1 shrink-0">Завдання:</span>
+        <button onclick="scrollToSection('sec-1-3')" class="px-3.5 py-1.5 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-950 border border-sky-300 font-extrabold text-sm sm:text-base md:text-lg shrink-0 transition">1–3. Формули</button>
+        <button onclick="scrollToSection('sec-41')" class="px-3.5 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-950 border border-indigo-300 font-extrabold text-sm sm:text-base md:text-lg shrink-0 transition">4.1 Терези</button>
+        <button onclick="scrollToSection('sec-42')" class="px-3.5 py-1.5 rounded-xl bg-cyan-50 hover:bg-cyan-100 text-cyan-950 border border-cyan-300 font-extrabold text-sm sm:text-base md:text-lg shrink-0 transition">4.2 Посудини</button>
+        <button onclick="scrollToSection('sec-43')" class="px-3.5 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-950 border border-blue-300 font-extrabold text-sm sm:text-base md:text-lg shrink-0 transition">4.3 Графік $t(\tau)$</button>
+        <button onclick="scrollToSection('sec-44')" class="px-3.5 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-950 border border-amber-300 font-extrabold text-sm sm:text-base md:text-lg shrink-0 transition">4.4 Спирт</button>
+        <button onclick="scrollToSection('sec-45')" class="px-3.5 py-1.5 rounded-xl bg-purple-50 hover:bg-purple-100 text-purple-950 border border-purple-300 font-extrabold text-sm sm:text-base md:text-lg shrink-0 transition">4.5 Графік $T(\tau)$</button>
+        <button onclick="scrollToSection('sec-5')" class="px-3.5 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-950 border border-emerald-300 font-extrabold text-sm sm:text-base md:text-lg shrink-0 transition">5. Турбіна</button>
+        <button onclick="scrollToSection('sec-6')" class="px-3.5 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-950 border border-rose-300 font-extrabold text-sm sm:text-base md:text-lg shrink-0 transition">6. Задача</button>
+    </nav>
+
+    <!-- ОСНОВНА РОБОЧА ОБЛАСТЬ ЗІ СКРОЛІНГОМ -->
+    <main id="main-scroll" class="flex-grow overflow-y-auto overflow-x-hidden p-3 sm:p-5 md:p-8 flex flex-col items-center max-w-[1380px] mx-auto w-full space-y-8 pb-28">
+
+        <!-- ========================================================= -->
+        <!-- ЗАВДАННЯ 1–3 (Скріншот 1 та верхня частина Скріншота 2)   -->
+        <!-- ========================================================= -->
+        <section id="sec-1-3" class="physics-board rounded-3xl p-5 sm:p-7 md:p-10 w-full flex flex-col gap-6">
+
+            <!-- Пункти 1 та 2 -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+                <div class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-5 sm:p-6 flex items-start gap-4">
+                    <span class="text-2xl md:text-3xl font-black text-sky-700">1.</span>
+                    <p class="text-2xl md:text-3xl font-bold text-slate-900 leading-snug">
+                        Налаштуйся на активну роботу на уроці.
+                    </p>
+                </div>
+                <div class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-5 sm:p-6 flex items-start gap-4">
+                    <span class="text-2xl md:text-3xl font-black text-sky-700">2.</span>
+                    <p class="text-2xl md:text-3xl font-bold text-slate-900 leading-snug">
+                        Попрацюй за методикою перевірки домашнього завдання.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Пункт 3: Запиши формули -->
+            <div class="bg-slate-50 border-2 border-slate-300 rounded-2xl p-5 sm:p-6 md:p-8 space-y-6">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <h2 class="text-2xl md:text-3xl font-black text-slate-900 flex items-start gap-3">
+                        <span class="text-indigo-700">3.</span> Запиши формули, за якими обчислюють…
+                    </h2>
+                    <button onclick="revealAllFormulas()" class="btn-interactive bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-lg px-4 py-2 rounded-xl shadow-sm">
+                        <i class="fa-solid fa-eye mr-2"></i> Показати / сховати всі формули
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                    <!-- Формула 1 -->
+                    <div class="bg-white border-2 border-slate-200 rounded-2xl p-5 flex flex-col justify-between gap-4 shadow-sm">
+                        <p class="text-xl sm:text-2xl font-extrabold text-slate-800 leading-snug">
+                            масу тіла через його густину та об’єм
+                        </p>
+                        <button onclick="revealFormula(this)" class="formula-cover w-full notebook-grid bg-white hover:bg-indigo-50 min-h-[88px] rounded-xl flex items-center justify-center cursor-pointer border-2 border-dashed border-indigo-400 transition">
+                            <span class="text-xl font-bold text-indigo-800 bg-white px-5 py-2 rounded-lg shadow-sm">
+                                <i class="fa-solid fa-eye mr-2"></i> Показати формулу
+                            </span>
+                        </button>
+                        <div class="formula-answer hidden bg-indigo-50 border-2 border-indigo-300 rounded-xl p-4 text-center text-3xl font-black text-indigo-950">
+                            $$m = \rho V$$
+                        </div>
+                    </div>
+
+                    <!-- Формула 2 -->
+                    <div class="bg-white border-2 border-slate-200 rounded-2xl p-5 flex flex-col justify-between gap-4 shadow-sm">
+                        <p class="text-xl sm:text-2xl font-extrabold text-slate-800 leading-snug">
+                            кількість теплоти, яку необхідно передати тілу під час нагрівання / яка виділяється під час охолодження тіла
+                        </p>
+                        <button onclick="revealFormula(this)" class="formula-cover w-full notebook-grid bg-white hover:bg-indigo-50 min-h-[88px] rounded-xl flex items-center justify-center cursor-pointer border-2 border-dashed border-indigo-400 transition">
+                            <span class="text-xl font-bold text-indigo-800 bg-white px-5 py-2 rounded-lg shadow-sm">
+                                <i class="fa-solid fa-eye mr-2"></i> Показати формулу
+                            </span>
+                        </button>
+                        <div class="formula-answer hidden bg-indigo-50 border-2 border-indigo-300 rounded-xl p-4 text-center text-2xl sm:text-3xl font-black text-indigo-950">
+                            $$Q = cm\Delta t = cm(t_2 - t_1)$$
+                        </div>
+                    </div>
+
+                    <!-- Формула 3 -->
+                    <div class="bg-white border-2 border-slate-200 rounded-2xl p-5 flex flex-col justify-between gap-4 shadow-sm">
+                        <p class="text-xl sm:text-2xl font-extrabold text-slate-800 leading-snug">
+                            кількість теплоти, яку потрібно передати тілу під час плавлення / яка виділяється під час кристалізації
+                        </p>
+                        <button onclick="revealFormula(this)" class="formula-cover w-full notebook-grid bg-white hover:bg-indigo-50 min-h-[88px] rounded-xl flex items-center justify-center cursor-pointer border-2 border-dashed border-indigo-400 transition">
+                            <span class="text-xl font-bold text-indigo-800 bg-white px-5 py-2 rounded-lg shadow-sm">
+                                <i class="fa-solid fa-eye mr-2"></i> Показати формулу
+                            </span>
+                        </button>
+                        <div class="formula-answer hidden bg-indigo-50 border-2 border-indigo-300 rounded-xl p-4 text-center text-3xl font-black text-indigo-950">
+                            $$Q = \lambda m$$
+                        </div>
+                    </div>
+
+                    <!-- Формула 4 -->
+                    <div class="bg-white border-2 border-slate-200 rounded-2xl p-5 flex flex-col justify-between gap-4 shadow-sm">
+                        <p class="text-xl sm:text-2xl font-extrabold text-slate-800 leading-snug">
+                            кількість теплоти, яку необхідно передати тілу під час пароутворення / яка виділяється під час конденсації
+                        </p>
+                        <button onclick="revealFormula(this)" class="formula-cover w-full notebook-grid bg-white hover:bg-indigo-50 min-h-[88px] rounded-xl flex items-center justify-center cursor-pointer border-2 border-dashed border-indigo-400 transition">
+                            <span class="text-xl font-bold text-indigo-800 bg-white px-5 py-2 rounded-lg shadow-sm">
+                                <i class="fa-solid fa-eye mr-2"></i> Показати формулу
+                            </span>
+                        </button>
+                        <div class="formula-answer hidden bg-indigo-50 border-2 border-indigo-300 rounded-xl p-4 text-center text-3xl font-black text-indigo-950">
+                            $$Q = Lm \quad (\text{або } Q = rm)$$
+                        </div>
+                    </div>
+
+                    <!-- Формула 5 -->
+                    <div class="bg-white border-2 border-slate-200 rounded-2xl p-5 flex flex-col justify-between gap-4 shadow-sm lg:col-span-2">
+                        <p class="text-xl sm:text-2xl font-extrabold text-slate-800 leading-snug">
+                            кількість теплоти, яка виділяється під час повного згоряння палива
+                        </p>
+                        <button onclick="revealFormula(this)" class="formula-cover w-full notebook-grid bg-white hover:bg-indigo-50 min-h-[84px] rounded-xl flex items-center justify-center cursor-pointer border-2 border-dashed border-indigo-400 transition">
+                            <span class="text-xl font-bold text-indigo-800 bg-white px-5 py-2 rounded-lg shadow-sm">
+                                <i class="fa-solid fa-eye mr-2"></i> Показати формулу
+                            </span>
+                        </button>
+                        <div class="formula-answer hidden bg-indigo-50 border-2 border-indigo-300 rounded-xl p-4 text-center text-3xl font-black text-indigo-950">
+                            $$Q = qm$$
+                        </div>
+                    </div>
+
+                    <!-- Формула 6: ККД нагрівника -->
+                    <div class="bg-white border-2 border-slate-200 rounded-2xl p-5 flex flex-col justify-between gap-4 shadow-sm">
+                        <p class="text-xl sm:text-2xl font-extrabold text-slate-800 text-center">
+                            ККД нагрівника
+                        </p>
+                        <button onclick="revealFormula(this)" class="formula-cover w-full notebook-grid bg-white hover:bg-indigo-50 min-h-[88px] rounded-xl flex items-center justify-center cursor-pointer border-2 border-dashed border-indigo-400 transition">
+                            <span class="text-xl font-bold text-indigo-800 bg-white px-5 py-2 rounded-lg shadow-sm">
+                                <i class="fa-solid fa-eye mr-2"></i> Показати формулу
+                            </span>
+                        </button>
+                        <div class="formula-answer hidden bg-indigo-50 border-2 border-indigo-300 rounded-xl p-4 text-center text-2xl sm:text-3xl font-black text-indigo-950">
+                            $$\eta = \frac{Q_{\text{кор}}}{Q_{\text{повн}}} \cdot 100\%$$
+                        </div>
+                    </div>
+
+                    <!-- Формула 7: ККД теплового двигуна -->
+                    <div class="bg-white border-2 border-slate-200 rounded-2xl p-5 flex flex-col justify-between gap-4 shadow-sm">
+                        <p class="text-xl sm:text-2xl font-extrabold text-slate-800 text-center">
+                            ККД теплового двигуна
+                        </p>
+                        <button onclick="revealFormula(this)" class="formula-cover w-full notebook-grid bg-white hover:bg-indigo-50 min-h-[88px] rounded-xl flex items-center justify-center cursor-pointer border-2 border-dashed border-indigo-400 transition">
+                            <span class="text-xl font-bold text-indigo-800 bg-white px-5 py-2 rounded-lg shadow-sm">
+                                <i class="fa-solid fa-eye mr-2"></i> Показати формулу
+                            </span>
+                        </button>
+                        <div class="formula-answer hidden bg-indigo-50 border-2 border-indigo-300 rounded-xl p-4 text-center text-2xl sm:text-3xl font-black text-indigo-950">
+                            $$\eta = \frac{A_{\text{кор}}}{Q_1} \cdot 100\% = \frac{Q_1 - Q_2}{Q_1} \cdot 100\%$$
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- ЗАВДАННЯ 4: 4.1 – 4.5 (Скріншоти 2 та 3)                  -->
+        <!-- ========================================================= -->
+        <section class="physics-board rounded-3xl p-5 sm:p-7 md:p-10 w-full flex flex-col gap-10">
+            <h2 class="text-3xl md:text-4xl font-black text-slate-900 flex items-center gap-3 border-b-2 border-slate-200 pb-4">
+                <span class="text-indigo-600">4.</span> Виконай завдання.
+            </h2>
+
+            <!-- ==================== ЗАВДАННЯ 4.1 (Терези: Свинець і Олово) ==================== -->
+            <div id="sec-41" class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-5 sm:p-6 md:p-8 space-y-6">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                    <div class="lg:col-span-7 space-y-4">
+                        <p class="text-2xl md:text-3xl font-extrabold text-slate-900 leading-relaxed">
+                            4.1. На терезах урівноважені два бруски (див. рис.). Температура свинцевого бруска становить $327\ ^\circ\text{C}$, а олов’яного — $232\ ^\circ\text{C}$. Укажи, під час плавлення який із них поглине більшу кількість теплоти. Відповідь обґрунтуй.
+                        </p>
+
+                        <!-- Інтерактивний вибір -->
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+                            <button onclick="checkChoice('41', false, this)" class="choice-41 btn-interactive bg-white hover:bg-sky-50 border-2 border-slate-300 rounded-xl p-4 text-xl md:text-2xl font-black text-slate-800">Свинцевий брусок</button>
+                            <button onclick="checkChoice('41', true, this)" class="choice-41 btn-interactive bg-white hover:bg-sky-50 border-2 border-slate-300 rounded-xl p-4 text-xl md:text-2xl font-black text-slate-800">Олов’яний брусок</button>
+                            <button onclick="checkChoice('41', false, this)" class="choice-41 btn-interactive bg-white hover:bg-sky-50 border-2 border-slate-300 rounded-xl p-4 text-xl md:text-2xl font-black text-slate-800">Однакову кількість</button>
+                        </div>
+                    </div>
+
+                    <!-- Точний SVG-малюнок терезів за зразком зі скріншота 2 -->
+                    <div class="lg:col-span-5 bg-white border-2 border-slate-300 rounded-2xl p-4 flex justify-center">
+                        <svg viewBox="0 0 360 250" class="w-full max-w-[360px] h-auto">
+                            <!-- Основа терезів -->
+                            <ellipse cx="180" cy="222" rx="48" ry="8" fill="#e2e8f0" stroke="#0f172a" stroke-width="2.5"/>
+                            <path d="M142 222 C152 212, 208 212, 218 222" fill="#cbd5e1" stroke="#0f172a" stroke-width="2"/>
+                            <!-- Центральна стійка -->
+                            <rect x="176" y="42" width="8" height="175" rx="3" fill="#f8fafc" stroke="#0f172a" stroke-width="2.2"/>
+                            <circle cx="180" cy="36" r="6" fill="#f8fafc" stroke="#0f172a" stroke-width="2.2"/>
+                            <!-- Стрілка рівноваги вгорі -->
+                            <path d="M172 62 L188 62 L180 44 Z" fill="#0f172a"/>
+                            <!-- Коромисло терезів (рівновага) -->
+                            <path d="M68 68 Q124 72 180 56 Q236 72 292 68" fill="none" stroke="#0f172a" stroke-width="4" stroke-linecap="round"/>
+                            <path d="M74 71 Q124 80 180 68 Q236 80 286 71" fill="none" stroke="#0f172a" stroke-width="2"/>
+                            <!-- Кільця підвісів -->
+                            <circle cx="74" cy="70" r="4.5" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+                            <circle cx="286" cy="70" r="4.5" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+
+                            <!-- ЛІВА ЧАША (Свинець — менший сірий брусок) -->
+                            <line x1="74" y1="74" x2="34" y2="146" stroke="#0f172a" stroke-width="1.8"/>
+                            <line x1="74" y1="74" x2="114" y2="146" stroke="#0f172a" stroke-width="1.8"/>
+                            <line x1="74" y1="74" x2="74" y2="144" stroke="#64748b" stroke-width="1.3"/>
+                            <!-- Чаша ліва -->
+                            <ellipse cx="74" cy="146" rx="44" ry="11" fill="#e2e8f0" stroke="#0f172a" stroke-width="2.2"/>
+                            <path d="M30 146 Q74 170 118 146" fill="#cbd5e1" stroke="#0f172a" stroke-width="2.2"/>
+                            <!-- Свинцевий брусок (менший за об'ємом, темніший) -->
+                            <polygon points="58,124 84,124 92,116 66,116" fill="#94a3b8" stroke="#0f172a" stroke-width="1.8"/>
+                            <rect x="58" y="124" width="26" height="24" fill="#64748b" stroke="#0f172a" stroke-width="1.8"/>
+                            <polygon points="84,124 92,116 92,140 84,148" fill="#475569" stroke="#0f172a" stroke-width="1.8"/>
+
+                            <!-- ПРАВА ЧАША (Олово — більший білий брусок) -->
+                            <line x1="286" y1="74" x2="246" y2="146" stroke="#0f172a" stroke-width="1.8"/>
+                            <line x1="286" y1="74" x2="326" y2="146" stroke="#0f172a" stroke-width="1.8"/>
+                            <line x1="286" y1="74" x2="286" y2="144" stroke="#64748b" stroke-width="1.3"/>
+                            <!-- Чаша права -->
+                            <ellipse cx="286" cy="146" rx="44" ry="11" fill="#e2e8f0" stroke="#0f172a" stroke-width="2.2"/>
+                            <path d="M242 146 Q286 170 330 146" fill="#cbd5e1" stroke="#0f172a" stroke-width="2.2"/>
+                            <!-- Олов'яний брусок (більший, світлий) -->
+                            <polygon points="266,116 300,116 310,106 276,106" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
+                            <rect x="266" y="116" width="34" height="32" fill="#f8fafc" stroke="#0f172a" stroke-width="1.8"/>
+                            <polygon points="300,116 310,106 310,138 300,148" fill="#e2e8f0" stroke="#0f172a" stroke-width="1.8"/>
+
+                            <!-- Підписи та виноски як на скріншоті -->
+                            <line x1="72" y1="142" x2="72" y2="184" stroke="#0f172a" stroke-width="1.4"/>
+                            <text x="72" y="205" text-anchor="middle" font-family="serif" font-weight="bold" font-size="22" fill="#0f172a">Свинець</text>
+                            <text x="72" y="226" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="14" fill="#475569">327 °C</text>
+
+                            <line x1="285" y1="142" x2="274" y2="184" stroke="#0f172a" stroke-width="1.4"/>
+                            <text x="285" y="205" text-anchor="middle" font-family="serif" font-weight="bold" font-size="22" fill="#0f172a">Олово</text>
+                            <text x="285" y="226" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="14" fill="#475569">232 °C</text>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <span id="fb-41" class="text-xl md:text-2xl font-extrabold"></span>
+                    <button onclick="toggleSolution('sol-41')" class="btn-interactive bg-slate-800 hover:bg-slate-700 text-white font-bold text-xl px-6 py-2.5 rounded-xl ml-auto">
+                        <i class="fa-solid fa-file-pen mr-2"></i> Обґрунтування
+                    </button>
+                </div>
+
+                <div id="sol-41" class="hidden bg-white border-2 border-indigo-400 rounded-2xl p-6 text-xl sm:text-2xl font-bold space-y-3 leading-relaxed">
+                    <p>1) Оскільки бруски урівноважені на терезах, їхні маси однакові: $m_{\text{св}} = m_{\text{ол}} = m$.</p>
+                    <p>2) Обидва метали вже нагріті до своїх температур плавлення ($t_{\text{пл}}(\text{свинцю}) = 327\ ^\circ\text{C}$, $t_{\text{пл}}(\text{олова}) = 232\ ^\circ\text{C}$), отже, додаткове нагрівання не потрібне.</p>
+                    <p>3) Кількість теплоти, необхідна для плавлення, визначається формулою $Q = \lambda m$. За таблицею питомих теплот плавлення: $\lambda_{\text{св}} = 25\ \frac{\text{кДж}}{\text{кг}}$, а $\lambda_{\text{ол}} = 59\ \frac{\text{кДж}}{\text{кг}}$.</p>
+                    <p>Оскільки маси однакові, а $\lambda_{\text{ол}} > \lambda_{\text{св}}$, то $Q_{\text{ол}} > Q_{\text{св}}$ (більш ніж у $2$ рази).</p>
+                    <div class="bg-emerald-50 border-2 border-emerald-400 rounded-xl p-4 text-emerald-950 font-black">
+                        Відповідь: більшу кількість теплоти під час плавлення поглине олов’яний брусок.
+                    </div>
+                </div>
+            </div>
+
+            <!-- ==================== ЗАВДАННЯ 4.2 (Три посудини з водою і льодом) ==================== -->
+            <div id="sec-42" class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-5 sm:p-6 md:p-8 space-y-6">
+                <p class="text-2xl md:text-3xl font-extrabold text-slate-900 leading-relaxed">
+                    4.2. У теплоізольованих посудинах міститься вода за різних температур (див. рис.). У посудини опускають шматки льоду, температура яких дорівнює $0\ ^\circ\text{C}$. Напиши, у якій посудині лід не танутиме. Чому?
+                </p>
+
+                <!-- Точний SVG-малюнок трьох посудин за зразком зі скріншота 2 -->
+                <div class="bg-white border-2 border-slate-300 rounded-2xl p-5 flex justify-center">
+                    <svg viewBox="0 0 580 230" class="w-full max-w-[580px] h-auto">
+                        <defs>
+                            <linearGradient id="waterGrad42" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" stop-color="#67c7eb"/>
+                                <stop offset="50%" stop-color="#9adcf5"/>
+                                <stop offset="100%" stop-color="#5ec2e8"/>
+                            </linearGradient>
+                        </defs>
+
+                        <!-- ПОСУДИНА 1 (10 °C) -->
+                        <g transform="translate(20, 10)">
+                            <rect x="0" y="0" width="150" height="175" fill="#ffffff" stroke="#334155" stroke-width="2.2"/>
+                            <!-- Вода -->
+                            <rect x="1.5" y="54" width="147" height="119.5" fill="url(#waterGrad42)"/>
+                            <line x1="1.5" y1="54" x2="148.5" y2="54" stroke="#0284c7" stroke-width="2"/>
+                            <!-- Шматки льоду -->
+                            <g fill="#ffffff" stroke="#334155" stroke-width="1.8">
+                                <rect x="6" y="28" width="22" height="28" rx="10"/>
+                                <rect x="26" y="34" width="22" height="26" rx="10"/>
+                                <rect x="46" y="25" width="24" height="30" rx="10"/>
+                                <rect x="68" y="33" width="23" height="28" rx="10"/>
+                                <rect x="89" y="28" width="23" height="27" rx="10"/>
+                                <rect x="111" y="34" width="22" height="27" rx="10"/>
+                                <rect x="128" y="27" width="18" height="28" rx="8"/>
+                            </g>
+                            <!-- Штрихи води -->
+                            <line x1="14" y1="68" x2="46" y2="68" stroke="#334155" stroke-width="1.3"/>
+                            <line x1="68" y1="68" x2="112" y2="68" stroke="#334155" stroke-width="1.3"/>
+                            <line x1="36" y1="90" x2="72" y2="90" stroke="#334155" stroke-width="1.3"/>
+                            <line x1="94" y1="90" x2="128" y2="90" stroke="#334155" stroke-width="1.3"/>
+                            <line x1="28" y1="142" x2="66" y2="142" stroke="#334155" stroke-width="1.3"/>
+                            <line x1="88" y1="142" x2="122" y2="142" stroke="#334155" stroke-width="1.3"/>
+                            <line x1="10" y1="164" x2="54" y2="164" stroke="#334155" stroke-width="1.3"/>
+                            <line x1="104" y1="164" x2="140" y2="164" stroke="#334155" stroke-width="1.3"/>
+                            <!-- Температура -->
+                            <text x="75" y="122" text-anchor="middle" font-family="serif" font-weight="bold" font-size="27" fill="#0f172a">10 °C</text>
+                            <!-- Номер посудини -->
+                            <text x="75" y="208" text-anchor="middle" font-family="serif" font-weight="bold" font-size="26" fill="#0f172a">1</text>
+                        </g>
+
+                        <!-- ПОСУДИНА 2 (1 °C) -->
+                        <g transform="translate(215, 10)">
+                            <rect x="0" y="0" width="150" height="175" fill="#ffffff" stroke="#334155" stroke-width="2.2"/>
+                            <rect x="1.5" y="54" width="147" height="119.5" fill="url(#waterGrad42)"/>
+                            <line x1="1.5" y1="54" x2="148.5" y2="54" stroke="#0284c7" stroke-width="2"/>
+                            <!-- Шматки льоду -->
+                            <g fill="#ffffff" stroke="#334155" stroke-width="1.8">
+                                <rect x="6" y="29" width="22" height="27" rx="10"/>
+                                <rect x="26" y="34" width="22" height="27" rx="10"/>
+                                <rect x="46" y="27" width="24" height="28" rx="10"/>
+                                <rect x="68" y="34" width="23" height="27" rx="10"/>
+                                <rect x="89" y="28" width="23" height="27" rx="10"/>
+                                <rect x="111" y="34" width="22" height="27" rx="10"/>
+                                <rect x="128" y="28" width="18" height="27" rx="8"/>
+                            </g>
+                            <line x1="14" y1="68" x2="46" y2="68" stroke="#334155" stroke-width="1.3"/>
+                            <line x1="68" y1="68" x2="112" y2="68" stroke="#334155" stroke-width="1.3"/>
+                            <line x1="36" y1="90" x2="72" y2="90" stroke="#334155" stroke-width="1.3"/>
+                            <line x1="94" y1="90" x2="128" y2="90" stroke="#334155" stroke-width="1.3"/>
+                            <line x1="28" y1="142" x2="66" y2="142" stroke="#334155" stroke-width="1.3"/>
+                            <line x1="88" y1="142" x2="122" y2="142" stroke="#334155" stroke-width="1.3"/>
+                            <line x1="10" y1="164" x2="54" y2="164" stroke="#334155" stroke-width="1.3"/>
+                            <line x1="104" y1="164" x2="140" y2="164" stroke="#334155" stroke-width="1.3"/>
+                            <text x="75" y="122" text-anchor="middle" font-family="serif" font-weight="bold" font-size="27" fill="#0f172a">1 °C</text>
+                            <text x="75" y="208" text-anchor="middle" font-family="serif" font-weight="bold" font-size="26" fill="#0f172a">2</text>
+                        </g>
+
+                        <!-- ПОСУДИНА 3 (0 °C) -->
+                        <g transform="translate(410, 10)">
+                            <rect x="0" y="0" width="150" height="175" fill="#ffffff" stroke="#334155" stroke-width="2.2"/>
+                            <rect x="1.5" y="54" width="147" height="119.5" fill="url(#waterGrad42)"/>
+                            <line x1="1.5" y1="54" x2="148.5" y2="54" stroke="#0284c7" stroke-width="2"/>
+                            <!-- Шматки льоду -->
+                            <g fill="#ffffff" stroke="#334155" stroke-width="1.8">
+                                <rect x="6" y="34" width="22" height="25" rx="10"/>
+                                <rect x="27" y="37" width="22" height="25" rx="10"/>
+                                <rect x="48" y="33" width="24" height="27" rx="10"/>
+                                <rect x="70" y="36" width="23" height="26" rx="10"/>
+                                <rect x="91" y="33" width="23" height="26" rx="10"/>
+                                <rect x="112" y="37" width="22" height="25" rx="10"/>
+                                <rect x="128" y="32" width="18" height="26" rx="8"/>
+                            </g>
+                            <line x1="14" y1="68" x2="46" y2="68" stroke="#334155" stroke-width="1.3"/>
+                            <line x1="68" y1="68" x2="112" y2="68" stroke="#334155" stroke-width="1.3"/>
+                            <line x1="36" y1="90" x2="72" y2="90" stroke="#334155" stroke-width="1.3"/>
+                            <line x1="94" y1="90" x2="128" y2="90" stroke="#334155" stroke-width="1.3"/>
+                            <line x1="28" y1="142" x2="66" y2="142" stroke="#334155" stroke-width="1.3"/>
+                            <line x1="88" y1="142" x2="122" y2="142" stroke="#334155" stroke-width="1.3"/>
+                            <line x1="10" y1="164" x2="54" y2="164" stroke="#334155" stroke-width="1.3"/>
+                            <line x1="104" y1="164" x2="140" y2="164" stroke="#334155" stroke-width="1.3"/>
+                            <text x="75" y="122" text-anchor="middle" font-family="serif" font-weight="bold" font-size="27" fill="#0f172a">0 °C</text>
+                            <text x="75" y="208" text-anchor="middle" font-family="serif" font-weight="bold" font-size="26" fill="#0f172a">3</text>
+                        </g>
+                    </svg>
+                </div>
+
+                <!-- Інтерактивний вибір посудини -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <button onclick="checkChoice('42', false, this)" class="choice-42 btn-interactive bg-white hover:bg-cyan-50 border-2 border-slate-300 rounded-xl p-4 text-xl md:text-2xl font-black text-slate-800">У посудині 1 ($10\ ^\circ\text{C}$)</button>
+                    <button onclick="checkChoice('42', false, this)" class="choice-42 btn-interactive bg-white hover:bg-cyan-50 border-2 border-slate-300 rounded-xl p-4 text-xl md:text-2xl font-black text-slate-800">У посудині 2 ($1\ ^\circ\text{C}$)</button>
+                    <button onclick="checkChoice('42', true, this)" class="choice-42 btn-interactive bg-white hover:bg-cyan-50 border-2 border-slate-300 rounded-xl p-4 text-xl md:text-2xl font-black text-slate-800">У посудині 3 ($0\ ^\circ\text{C}$)</button>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <span id="fb-42" class="text-xl md:text-2xl font-extrabold"></span>
+                    <button onclick="toggleSolution('sol-42')" class="btn-interactive bg-slate-800 hover:bg-slate-700 text-white font-bold text-xl px-6 py-2.5 rounded-xl ml-auto">
+                        <i class="fa-solid fa-file-pen mr-2"></i> Пояснення
+                    </button>
+                </div>
+
+                <div id="sol-42" class="hidden bg-white border-2 border-cyan-400 rounded-2xl p-6 text-xl sm:text-2xl font-bold space-y-3 leading-relaxed">
+                    <p>Для того щоб лід за температури $0\ ^\circ\text{C}$ танув, він повинен <strong>отримувати теплоту</strong> від більш нагрітого тіла.</p>
+                    <p>У посудинах <strong>1</strong> ($10\ ^\circ\text{C}$) і <strong>2</strong> ($1\ ^\circ\text{C}$) температура води вища за температуру льоду ($0\ ^\circ\text{C}$), тому вода віддає теплоту льоду і він тане.</p>
+                    <p>У посудині <strong>3</strong> температури води та льоду однакові ($0\ ^\circ\text{C}$), тобто між ними вже встановилася <strong>теплова рівновага</strong>. Теплообмін не відбувається, а ззовні теплота не надходить (посудина теплоізольована).</p>
+                    <div class="bg-emerald-50 border-2 border-emerald-400 rounded-xl p-4 text-emerald-950 font-black">
+                        Відповідь: лід не танутиме у посудині 3, бо температури води й льоду однакові ($0\ ^\circ\text{C}$), тому теплообмін відсутній.
+                    </div>
+                </div>
+            </div>
+
+            <!-- ==================== ЗАВДАННЯ 4.3 (Точний графік t(τ) з ділянками A-B-C-D-E) ==================== -->
+            <div id="sec-43" class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-5 sm:p-6 md:p-8 space-y-6">
+                <p class="text-2xl md:text-3xl font-extrabold text-slate-900 leading-relaxed">
+                    4.3. Розглянь графік залежності температури речовини від часу. У початковий момент часу речовина перебувала у твердому стані. Протягом якого часу відбувалося плавлення речовини? У якому агрегатному стані перебувала речовина на 11-й хвилині нагрівання? Як змінювалася внутрішня енергія речовини на ділянці $DE$?
+                </p>
+
+                <!-- Точний SVG-графік по клітинках за зразком зі скріншота 2 -->
+                <div class="bg-white border-2 border-slate-400 rounded-2xl p-3 sm:p-5 flex flex-col items-center">
+                    <svg viewBox="0 0 600 490" class="w-full max-w-[760px] h-auto">
+                        <defs>
+                            <!-- Клітинка 24×24 px -->
+                            <pattern id="grid43" width="24" height="24" patternUnits="userSpaceOnUse">
+                                <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#94a3b8" stroke-width="1"/>
+                            </pattern>
+                        </defs>
+
+                        <!-- Зошитова сітка 24×20 клітинок (576×480) зі зсувом (12, 5) -->
+                        <g transform="translate(12, 5)">
+                            <rect x="0" y="0" width="576" height="480" fill="url(#grid43)" stroke="#94a3b8" stroke-width="1.2"/>
+
+                            <!-- Початок координат (0; 0) у точці (72, 288): 3 клітинки зліва, 12 клітинок зверху -->
+                            <!-- Вертикальна вісь t, °C (x = 72) -->
+                            <line x1="72" y1="450" x2="72" y2="16" stroke="#0f172a" stroke-width="2"/>
+                            <polygon points="72,6 67.5,20 76.5,20" fill="#0f172a"/>
+                            <text x="12" y="24" font-family="serif" font-weight="bold" font-size="22" fill="#0f172a"><tspan font-style="italic">t</tspan>, °C</text>
+
+                            <!-- Горизонтальна вісь τ, хв (y = 288) -->
+                            <line x1="72" y1="288" x2="472" y2="288" stroke="#0f172a" stroke-width="2"/>
+                            <polygon points="482,288 468,283.5 468,292.5" fill="#0f172a"/>
+                            <text x="430" y="314" font-family="serif" font-weight="bold" font-size="22" fill="#0f172a">τ, хв</text>
+
+                            <!-- Поділки на вертикальній осі (2 клітинки = 48px = 25 °C) -->
+                            <line x1="67" y1="48" x2="77" y2="48" stroke="#0f172a" stroke-width="1.8"/>
+                            <text x="58" y="55" text-anchor="end" font-family="serif" font-weight="bold" font-size="21" fill="#0f172a">125</text>
+
+                            <line x1="67" y1="96" x2="77" y2="96" stroke="#0f172a" stroke-width="1.8"/>
+                            <text x="58" y="103" text-anchor="end" font-family="serif" font-weight="bold" font-size="21" fill="#0f172a">100</text>
+
+                            <line x1="67" y1="144" x2="77" y2="144" stroke="#0f172a" stroke-width="1.8"/>
+                            <text x="58" y="151" text-anchor="end" font-family="serif" font-weight="bold" font-size="21" fill="#0f172a">75</text>
+
+                            <line x1="67" y1="192" x2="77" y2="192" stroke="#0f172a" stroke-width="1.8"/>
+                            <text x="58" y="199" text-anchor="end" font-family="serif" font-weight="bold" font-size="21" fill="#0f172a">50</text>
+
+                            <line x1="67" y1="240" x2="77" y2="240" stroke="#0f172a" stroke-width="1.8"/>
+                            <text x="58" y="247" text-anchor="end" font-family="serif" font-weight="bold" font-size="21" fill="#0f172a">25</text>
+
+                            <text x="62" y="295" text-anchor="end" font-family="serif" font-weight="bold" font-size="21" fill="#0f172a">0</text>
+
+                            <line x1="67" y1="336" x2="77" y2="336" stroke="#0f172a" stroke-width="1.8"/>
+                            <text x="58" y="343" text-anchor="end" font-family="serif" font-weight="bold" font-size="21" fill="#0f172a">−25</text>
+
+                            <line x1="67" y1="384" x2="77" y2="384" stroke="#0f172a" stroke-width="1.8"/>
+                            <text x="58" y="391" text-anchor="end" font-family="serif" font-weight="bold" font-size="21" fill="#0f172a">−50</text>
+
+                            <line x1="67" y1="432" x2="77" y2="432" stroke="#0f172a" stroke-width="1.8"/>
+                            <text x="58" y="439" text-anchor="end" font-family="serif" font-weight="bold" font-size="21" fill="#0f172a">−75</text>
+
+                            <!-- Поділка 5 на осі часу (5 клітинок від x=72 -> x=192) -->
+                            <line x1="192" y1="283" x2="192" y2="293" stroke="#0f172a" stroke-width="1.8"/>
+                            <text x="192" y="313" text-anchor="middle" font-family="serif" font-weight="bold" font-size="21" fill="#0f172a">5</text>
+
+                            <!-- ЛАМАНА A-B-C-D-E (точно за клітинками скріншота!)
+                                 A: (0 хв; -50 °C)  -> (72, 384)
+                                 B: (1 хв;   0 °C)  -> (96, 288)
+                                 C: (5 хв;   0 °C)  -> (192, 288)
+                                 D: (9 хв; 125 °C)  -> (288, 48)
+                                 E: (13 хв; 125 °C) -> (384, 48) -->
+                            <polyline points="72,384 96,288 192,288 288,48 384,48" fill="none" stroke="#00a2e8" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
+
+                            <!-- Літери A, B, C, D, E -->
+                            <text x="80" y="384" font-family="serif" font-style="italic" font-weight="bold" font-size="23" fill="#0f172a">A</text>
+                            <text x="80" y="280" font-family="serif" font-style="italic" font-weight="bold" font-size="23" fill="#0f172a">B</text>
+                            <text x="172" y="280" font-family="serif" font-style="italic" font-weight="bold" font-size="23" fill="#0f172a">C</text>
+                            <text x="266" y="42" font-family="serif" font-style="italic" font-weight="bold" font-size="23" fill="#0f172a">D</text>
+                            <text x="366" y="42" font-family="serif" font-style="italic" font-weight="bold" font-size="23" fill="#0f172a">E</text>
+
+                            <!-- Допоміжна розмітка (вмикається кнопкою) -->
+                            <g id="helper-43" class="hidden">
+                                <!-- Шкала часу 1, 9, 11, 13 -->
+                                <text x="96" y="313" text-anchor="middle" font-family="sans-serif" font-weight="900" font-size="16" fill="#0369a1">1</text>
+                                <text x="288" y="313" text-anchor="middle" font-family="sans-serif" font-weight="900" font-size="16" fill="#e11d48">9</text>
+                                <text x="336" y="313" text-anchor="middle" font-family="sans-serif" font-weight="900" font-size="16" fill="#7c3aed">11</text>
+                                <text x="384" y="313" text-anchor="middle" font-family="sans-serif" font-weight="900" font-size="16" fill="#e11d48">13</text>
+
+                                <!-- Підсвітка плавлення BC (1..5 хв) -->
+                                <line x1="96" y1="288" x2="192" y2="288" stroke="#0284c7" stroke-width="6.5" opacity="0.65"/>
+                                <path d="M96 322 L96 332 L192 332 L192 322" fill="none" stroke="#0284c7" stroke-width="2.5"/>
+                                <rect x="102" y="336" width="84" height="24" rx="6" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
+                                <text x="144" y="353" text-anchor="middle" font-family="sans-serif" font-weight="900" font-size="13" fill="#0c4a6e">Δτ = 4 хв</text>
+
+                                <!-- Пунктири D, 11 хв, E -->
+                                <line x1="288" y1="48" x2="288" y2="288" stroke="#e11d48" stroke-width="2" stroke-dasharray="6,4"/>
+                                <line x1="336" y1="48" x2="336" y2="288" stroke="#7c3aed" stroke-width="2.6" stroke-dasharray="6,4"/>
+                                <line x1="384" y1="48" x2="384" y2="288" stroke="#e11d48" stroke-width="2" stroke-dasharray="6,4"/>
+
+                                <!-- Точка 11 хв на ділянці DE -->
+                                <circle cx="336" cy="48" r="7" fill="#7c3aed"/>
+                                <rect x="394" y="28" width="174" height="44" rx="10" fill="#fef2f2" stroke="#e11d48" stroke-width="2"/>
+                                <text x="481" y="47" text-anchor="middle" font-family="sans-serif" font-weight="900" font-size="13" fill="#9f1239">DE — кипіння (9–13 хв)</text>
+                                <text x="481" y="64" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="12" fill="#be123c">рідина + газ, U зростає</text>
+                            </g>
+                        </g>
+                    </svg>
+
+                    <button onclick="document.getElementById('helper-43').classList.toggle('hidden')" class="mt-3 bg-rose-50 hover:bg-rose-100 text-rose-800 border-2 border-rose-300 font-bold text-lg sm:text-xl px-5 py-2 rounded-xl transition">
+                        <i class="fa-solid fa-crosshairs mr-2"></i> Показати / сховати допоміжну розмітку на графіку
+                    </button>
+                </div>
+
+                <!-- Інтерактивна перевірка трьох запитань до 4.3 -->
+                <div class="bg-white p-5 sm:p-6 rounded-2xl border-2 border-slate-300 space-y-5 text-xl sm:text-2xl font-bold">
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+                        <!-- Питання 1 -->
+                        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3">
+                            <p class="text-sky-900 font-extrabold">1) Час плавлення речовини:</p>
+                            <div class="flex items-center gap-3">
+                                <span>$\Delta\tau =$</span>
+                                <input type="text" id="ans-43-1" placeholder="..." class="input-box w-24 text-2xl sm:text-3xl">
+                                <span>$\text{хв}$</span>
+                            </div>
+                        </div>
+
+                        <!-- Питання 2 -->
+                        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3">
+                            <p class="text-purple-900 font-extrabold">2) Агрегатний стан на 11-й хв:</p>
+                            <select id="ans-43-2" class="w-full bg-sky-50 border-b-4 border-sky-600 rounded-t-xl px-3 py-2.5 text-xl font-black text-sky-950 outline-none cursor-pointer">
+                                <option value="">Обери відповідь…</option>
+                                <option value="solid">Твердий</option>
+                                <option value="solid-liquid">Твердий і рідкий</option>
+                                <option value="liquid">Тільки рідкий</option>
+                                <option value="liquid-gas">Рідкий і газоподібний</option>
+                                <option value="gas">Тільки газоподібний</option>
+                            </select>
+                        </div>
+
+                        <!-- Питання 3 -->
+                        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3">
+                            <p class="text-rose-900 font-extrabold">3) Внутрішня енергія на ділянці $DE$:</p>
+                            <select id="ans-43-3" class="w-full bg-sky-50 border-b-4 border-sky-600 rounded-t-xl px-3 py-2.5 text-xl font-black text-sky-950 outline-none cursor-pointer">
+                                <option value="">Обери відповідь…</option>
+                                <option value="inc">Збільшувалася</option>
+                                <option value="const">Не змінювалася</option>
+                                <option value="dec">Зменшувалася</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                        <span id="fb-43" class="text-xl md:text-2xl font-extrabold"></span>
+                        <div class="flex flex-wrap gap-3 ml-auto">
+                            <button onclick="checkTask43()" class="btn-interactive bg-sky-600 hover:bg-sky-700 text-white font-black text-xl px-6 py-3 rounded-xl shadow">Перевірити</button>
+                            <button onclick="toggleSolution('sol-43')" class="btn-interactive bg-slate-800 hover:bg-slate-700 text-white font-bold text-xl px-6 py-3 rounded-xl">Пояснення</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="sol-43" class="hidden bg-white border-2 border-blue-400 rounded-2xl p-6 text-xl sm:text-2xl font-bold space-y-3 leading-relaxed">
+                    <p>Визначимо ціну поділки осі часу: $5$ клітинок відповідають $5\ \text{хв}$, отже, $1\ \text{клітинка} = 1\ \text{хв}$.</p>
+                    <p><strong>1) Плавлення речовини</strong> відповідає першій горизонтальній ділянці $BC$ (при $t = 0\ ^\circ\text{C}$): почалося на $1\text{-й хв}$ ($\tau_B = 1\ \text{хв}$) і завершилося на $5\text{-й хв}$ ($\tau_C = 5\ \text{хв}$). Тривалість плавлення: $\Delta\tau = 5 - 1 = 4\ \text{хв}$.</p>
+                    <p><strong>2) На 11-й хвилині</strong> нагрівання речовина перебуває на горизонтальній ділянці $DE$ (від $9$ до $13\ \text{хв}$ при $t = 125\ ^\circ\text{C}$), де відбувається <strong>кипіння</strong>. Отже, речовина перебуває одночасно у <strong>рідкому та газоподібному станах</strong>.</p>
+                    <p><strong>3) На ділянці $DE$</strong> до речовини продовжує надходити теплота (витрачається на руйнування міжмолекулярних зв’язків під час пароутворення), тому її <strong>внутрішня енергія збільшувалася</strong> (хоча температура залишалася сталою).</p>
+                    <div class="bg-emerald-50 border-2 border-emerald-400 rounded-xl p-4 text-emerald-950 font-black">
+                        Відповідь: плавлення тривало $4\ \text{хв}$; на 11-й хвилині — рідкий і газоподібний стани; внутрішня енергія на ділянці $DE$ збільшувалася.
+                    </div>
+                </div>
+            </div>
+
+            <!-- ==================== ЗАВДАННЯ 4.4 (Випаровування та конденсація спирту) ==================== -->
+            <div id="sec-44" class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-5 sm:p-6 md:p-8 space-y-6">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                    <div class="lg:col-span-7 space-y-5">
+                        <p class="text-2xl md:text-3xl font-extrabold text-slate-900 leading-relaxed">
+                            4.4. На випаровування $2\ \text{кг}$ спирту було витрачено $1,8\ \text{МДж}$ теплоти. Яка кількість теплоти виділиться під час конденсації цих $2\ \text{кг}$ спирту?
+                        </p>
+
+                        <div class="flex flex-wrap items-center gap-4 bg-white p-5 rounded-2xl border-2 border-slate-300 text-2xl font-bold">
+                            <span>Відповідь: $Q =$</span>
+                            <input type="text" id="ans-44" placeholder="..." class="input-box w-32 text-3xl">
+                            <span>$\text{МДж}$</span>
+                            <div class="flex flex-wrap gap-3 ml-auto">
+                                <button onclick="checkTask('ans-44', 1.8, 0.02, 'fb-44', 'sol-44')" class="btn-interactive bg-sky-600 hover:bg-sky-700 text-white font-black text-xl px-6 py-2.5 rounded-xl shadow">Перевірити</button>
+                                <button onclick="toggleSolution('sol-44')" class="btn-interactive bg-slate-800 hover:bg-slate-700 text-white font-bold text-xl px-5 py-2.5 rounded-xl">Пояснення</button>
+                            </div>
+                        </div>
+                        <span id="fb-44" class="block text-xl md:text-2xl font-extrabold"></span>
+                    </div>
+
+                    <!-- Наочна схема випаровування <-> конденсації спирту -->
+                    <div class="lg:col-span-5 bg-white border-2 border-slate-300 rounded-2xl p-4 flex justify-center">
+                        <svg viewBox="0 0 380 185" class="w-full max-w-[380px] h-auto">
+                            <!-- Ліворуч: Рідкий спирт -->
+                            <rect x="20" y="54" width="102" height="96" rx="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5"/>
+                            <path d="M22 92 Q46 84 71 92 T120 92 L120 140 Q120 148 112 148 L30 148 Q22 148 22 140 Z" fill="#38bdf8" opacity="0.65"/>
+                            <text x="71" y="122" text-anchor="middle" font-weight="900" font-size="16" fill="#0c4a6e">Спирт</text>
+                            <text x="71" y="140" text-anchor="middle" font-weight="800" font-size="14" fill="#0369a1">2 кг (рідина)</text>
+
+                            <!-- Праворуч: Пара спирту -->
+                            <rect x="258" y="54" width="102" height="96" rx="12" fill="#f8fafc" stroke="#64748b" stroke-width="2.5" stroke-dasharray="6,4"/>
+                            <path d="M282 115 Q274 102 288 94 Q295 80 314 86 Q332 82 338 98 Q348 108 336 118 Z" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+                            <text x="309" y="108" text-anchor="middle" font-weight="900" font-size="15" fill="#1e293b">Пара</text>
+                            <text x="309" y="140" text-anchor="middle" font-weight="800" font-size="14" fill="#475569">2 кг (газ)</text>
+
+                            <!-- Верхня стрілка: Випаровування (+1,8 МДж) -->
+                            <path d="M132 76 Q190 42 246 74" fill="none" stroke="#ea580c" stroke-width="4"/>
+                            <polygon points="252,78 236,77 244,64" fill="#ea580c"/>
+                            <text x="190" y="34" text-anchor="middle" font-weight="900" font-size="15" fill="#c2410c">Випаровування</text>
+                            <text x="190" y="52" text-anchor="middle" font-weight="900" font-size="16" fill="#ea580c">+ 1,8 МДж</text>
+
+                            <!-- Нижня стрілка: Конденсація (- ? МДж) -->
+                            <path d="M248 132 Q190 166 134 134" fill="none" stroke="#0284c7" stroke-width="4"/>
+                            <polygon points="128,130 144,131 136,144" fill="#0284c7"/>
+                            <text x="190" y="164" text-anchor="middle" font-weight="900" font-size="15" fill="#0369a1">Конденсація</text>
+                            <text x="190" y="180" text-anchor="middle" font-weight="900" font-size="16" fill="#0284c7">− Q = ?</text>
+                        </svg>
+                    </div>
+                </div>
+
+                <div id="sol-44" class="hidden bg-white border-2 border-amber-400 rounded-2xl p-6 text-xl sm:text-2xl font-bold space-y-2 leading-relaxed">
+                    <p>Кількість теплоти, яка виділяється під час конденсації пари, дорівнює кількості теплоти, витраченій на випаровування тієї самої маси цієї речовини (за однакової температури): $Q_{\text{конд}} = Q_{\text{вип}} = Lm$.</p>
+                    <div class="bg-emerald-50 border-2 border-emerald-400 rounded-xl p-4 text-emerald-950 font-black">
+                        Відповідь: виділиться $1,8\ \text{МДж}$ теплоти.
+                    </div>
+                </div>
+            </div>
+
+            <!-- ==================== ЗАВДАННЯ 4.5 (Калориметр, графік T(τ) на міліметрівці) ==================== -->
+            <div id="sec-45" class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-5 sm:p-6 md:p-8 space-y-6">
+                <p class="text-2xl md:text-3xl font-extrabold text-slate-900 leading-relaxed">
+                    4.5. Калориметр, у якому міститься лід масою $m$, починають нагрівати на нагрівнику сталої потужності $P$. Розглянь графік залежності температури від часу нагрівання. За якою формулою можна обчислити питому теплоту плавлення льоду? Теплоємністю калориметра та теплообміном із навколишнім середовищем знехтуй.
+                </p>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                    <!-- Варіанти А, Б, В, Г (з точним відтворенням зі скріншота 3) -->
+                    <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3.5">
+                        <button onclick="checkChoice('45', false, this)" class="choice-45 btn-interactive bg-white hover:bg-purple-50 border-2 border-slate-300 rounded-2xl p-4 flex items-center gap-4 text-left">
+                            <span class="w-12 h-12 rounded-xl bg-purple-600 text-white font-black text-2xl flex items-center justify-center shrink-0">А</span>
+                            <span class="text-2xl sm:text-3xl font-black text-slate-900">$\dfrac{Pt_1}{m(T_2 - T_1)}$;</span>
+                        </button>
+
+                        <button onclick="checkChoice('45', false, this)" class="choice-45 btn-interactive bg-white hover:bg-purple-50 border-2 border-slate-300 rounded-2xl p-4 flex items-center gap-4 text-left">
+                            <span class="w-12 h-12 rounded-xl bg-purple-600 text-white font-black text-2xl flex items-center justify-center shrink-0">Б</span>
+                            <span class="text-2xl sm:text-3xl font-black text-slate-900">$\dfrac{P(\tau_2 - \tau_1)}{m(T_3 - T_2)}$;</span>
+                        </button>
+
+                        <button onclick="checkChoice('45', true, this)" class="choice-45 btn-interactive bg-white hover:bg-purple-50 border-2 border-slate-300 rounded-2xl p-4 flex items-center gap-4 text-left">
+                            <span class="w-12 h-12 rounded-xl bg-purple-600 text-white font-black text-2xl flex items-center justify-center shrink-0">В</span>
+                            <span class="text-2xl sm:text-3xl font-black text-slate-900">$\dfrac{P(\tau_2 - \tau_1)}{m}$;</span>
+                        </button>
+
+                        <button onclick="checkChoice('45', false, this)" class="choice-45 btn-interactive bg-white hover:bg-purple-50 border-2 border-slate-300 rounded-2xl p-4 flex items-center gap-4 text-left">
+                            <span class="w-12 h-12 rounded-xl bg-purple-600 text-white font-black text-2xl flex items-center justify-center shrink-0">Г</span>
+                            <span class="text-2xl sm:text-3xl font-black text-slate-900">$\dfrac{P(\tau_4 - \tau_5)}{m}$.</span>
+                        </button>
+                    </div>
+
+                    <!-- Точний міліметровий SVG-графік T(τ) за зразком зі скріншота 3 -->
+                    <div class="lg:col-span-7 bg-white border-2 border-slate-400 rounded-2xl p-3 sm:p-4 flex flex-col items-center">
+                        <svg viewBox="0 0 474 334" class="w-full max-w-[540px] h-auto">
+                            <defs>
+                                <!-- Дрібна міліметрова сітка 6×6 px -->
+                                <pattern id="smallGrid45" width="6" height="6" patternUnits="userSpaceOnUse">
+                                    <path d="M 6 0 L 0 0 0 6" fill="none" stroke="#cbd5e1" stroke-width="0.6"/>
+                                </pattern>
+                                <!-- Велика сітка 30×30 px (5×5 дрібних клітинок) -->
+                                <pattern id="bigGrid45" width="30" height="30" patternUnits="userSpaceOnUse">
+                                    <rect width="30" height="30" fill="url(#smallGrid45)"/>
+                                    <path d="M 30 0 L 0 0 0 30" fill="none" stroke="#94a3b8" stroke-width="1"/>
+                                </pattern>
+                            </defs>
+
+                            <g transform="translate(12, 8)">
+                                <rect x="0" y="0" width="450" height="306" fill="url(#bigGrid45)" stroke="#94a3b8" stroke-width="1.2"/>
+
+                                <!-- Початок координат (0; 0) у точці (60, 270) -->
+                                <!-- Вісь T, К -->
+                                <line x1="60" y1="270" x2="60" y2="14" stroke="#0f172a" stroke-width="2"/>
+                                <polygon points="60,4 55.5,17 64.5,17" fill="#0f172a"/>
+                                <text x="4" y="24" font-family="serif" font-weight="bold" font-size="21" fill="#0f172a"><tspan font-style="italic">T</tspan>, К</text>
+
+                                <!-- Вісь τ, хв -->
+                                <line x1="60" y1="270" x2="432" y2="270" stroke="#0f172a" stroke-width="2"/>
+                                <polygon points="442,270 429,265.5 429,274.5" fill="#0f172a"/>
+                                <text x="404" y="295" font-family="serif" font-weight="bold" font-size="20" fill="#0f172a">τ, хв</text>
+
+                                <!-- Нуль -->
+                                <text x="44" y="292" font-family="serif" font-weight="bold" font-size="21" fill="#0f172a">0</text>
+
+                                <!-- Поділки температури: T1 (y=240), T2 (y=180), T3 (y=90), T4 (y=60) -->
+                                <line x1="56" y1="240" x2="64" y2="240" stroke="#0f172a" stroke-width="1.8"/>
+                                <text x="34" y="248" font-family="serif" font-style="italic" font-weight="bold" font-size="21" fill="#0f172a">T<tspan dy="5" font-size="14" font-style="normal">1</tspan></text>
+
+                                <line x1="56" y1="180" x2="64" y2="180" stroke="#0f172a" stroke-width="1.8"/>
+                                <text x="34" y="188" font-family="serif" font-style="italic" font-weight="bold" font-size="21" fill="#0f172a">T<tspan dy="5" font-size="14" font-style="normal">2</tspan></text>
+
+                                <line x1="56" y1="90" x2="64" y2="90" stroke="#0f172a" stroke-width="1.8"/>
+                                <text x="34" y="98" font-family="serif" font-style="italic" font-weight="bold" font-size="21" fill="#0f172a">T<tspan dy="5" font-size="14" font-style="normal">3</tspan></text>
+
+                                <line x1="56" y1="60" x2="64" y2="60" stroke="#0f172a" stroke-width="1.8"/>
+                                <text x="34" y="68" font-family="serif" font-style="italic" font-weight="bold" font-size="21" fill="#0f172a">T<tspan dy="5" font-size="14" font-style="normal">4</tspan></text>
+
+                                <!-- Поділки часу: τ1 (90), τ2 (150), τ3 (222), τ4 (360), τ5 (390) -->
+                                <line x1="90" y1="266" x2="90" y2="274" stroke="#0f172a" stroke-width="1.8"/>
+                                <text x="84" y="292" font-family="serif" font-weight="bold" font-size="20" fill="#0f172a">τ<tspan dy="5" font-size="13">1</tspan></text>
+
+                                <line x1="150" y1="266" x2="150" y2="274" stroke="#0f172a" stroke-width="1.8"/>
+                                <text x="144" y="292" font-family="serif" font-weight="bold" font-size="20" fill="#0f172a">τ<tspan dy="5" font-size="13">2</tspan></text>
+
+                                <line x1="222" y1="266" x2="222" y2="274" stroke="#0f172a" stroke-width="1.8"/>
+                                <text x="216" y="292" font-family="serif" font-weight="bold" font-size="20" fill="#0f172a">τ<tspan dy="5" font-size="13">3</tspan></text>
+
+                                <line x1="360" y1="266" x2="360" y2="274" stroke="#0f172a" stroke-width="1.8"/>
+                                <text x="354" y="292" font-family="serif" font-weight="bold" font-size="20" fill="#0f172a">τ<tspan dy="5" font-size="13">4</tspan></text>
+
+                                <line x1="390" y1="266" x2="390" y2="274" stroke="#0f172a" stroke-width="1.8"/>
+                                <text x="384" y="292" font-family="serif" font-weight="bold" font-size="20" fill="#0f172a">τ<tspan dy="5" font-size="13">5</tspan></text>
+
+                                <!-- Графік нагрівання льоду -> плавлення -> нагрівання води -> кипіння -> нагрівання пари -->
+                                <polyline points="60,240 90,180 150,180 222,90 360,90 390,30" fill="none" stroke="#00a2e8" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>
+
+                                <!-- Підказка на графіку (вмикається кнопкою) -->
+                                <g id="helper-45" class="hidden">
+                                    <!-- Пунктири до τ1 та τ2 -->
+                                    <line x1="90" y1="180" x2="90" y2="270" stroke="#e11d48" stroke-width="2" stroke-dasharray="5,4"/>
+                                    <line x1="150" y1="180" x2="150" y2="270" stroke="#e11d48" stroke-width="2" stroke-dasharray="5,4"/>
+                                    <!-- Виділення ділянки плавлення льоду -->
+                                    <line x1="90" y1="180" x2="150" y2="180" stroke="#e11d48" stroke-width="6.5"/>
+                                    <circle cx="90" cy="180" r="5" fill="#e11d48"/>
+                                    <circle cx="150" cy="180" r="5" fill="#e11d48"/>
+                                    <rect x="86" y="132" width="122" height="36" rx="8" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.8"/>
+                                    <text x="147" y="148" text-anchor="middle" font-family="sans-serif" font-weight="900" font-size="12" fill="#9f1239">Плавлення льоду</text>
+                                    <text x="147" y="162" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="12" fill="#be123c">Δτ = τ₂ − τ₁</text>
+                                    <!-- Позначення кипіння для порівняння -->
+                                    <rect x="242" y="54" width="100" height="24" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.4"/>
+                                    <text x="292" y="70" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="12" fill="#334155">Кипіння води</text>
+                                </g>
+                            </g>
+                        </svg>
+
+                        <button onclick="document.getElementById('helper-45').classList.toggle('hidden')" class="mt-2 bg-purple-50 hover:bg-purple-100 text-purple-900 border-2 border-purple-300 font-bold text-lg px-4 py-1.5 rounded-xl transition">
+                            <i class="fa-solid fa-highlighter mr-2"></i> Підсвітити ділянку плавлення на графіку
+                        </button>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <span id="fb-45" class="text-xl md:text-2xl font-extrabold"></span>
+                    <button onclick="toggleSolution('sol-45')" class="btn-interactive bg-slate-800 hover:bg-slate-700 text-white font-bold text-xl px-6 py-2.5 rounded-xl ml-auto">
+                        <i class="fa-solid fa-file-pen mr-2"></i> Розв’язання
+                    </button>
+                </div>
+
+                <div id="sol-45" class="hidden bg-white border-2 border-purple-400 rounded-2xl p-6 text-xl sm:text-2xl font-bold space-y-3 leading-relaxed">
+                    <p>1) Плавлення льоду відбувається за сталої температури $T_2$ на першій горизонтальній ділянці графіка від моменту часу $\tau_1$ до $\tau_2$. Тривалість плавлення: $\Delta\tau = \tau_2 - \tau_1$.</p>
+                    <p>2) Оскільки потужність нагрівника стала і дорівнює $P$, передана льоду кількість теплоти становить $Q = P\Delta\tau = P(\tau_2 - \tau_1)$.</p>
+                    <p>3) З іншого боку, для плавлення льоду масою $m$ потрібна кількість теплоти $Q = \lambda m$. Прирівняємо обидва вирази:</p>
+                    <p class="pl-4">$\lambda m = P(\tau_2 - \tau_1) \implies \lambda = \dfrac{P(\tau_2 - \tau_1)}{m}$.</p>
+                    <div class="bg-emerald-50 border-2 border-emerald-400 rounded-xl p-4 text-emerald-950 font-black">
+                        Відповідь: правильний варіант — В.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- ЗАВДАННЯ 5: СХЕМА ПАРОВОЇ ТУРБІНИ (Скріншот 3)            -->
+        <!-- ========================================================= -->
+        <section id="sec-5" class="physics-board rounded-3xl p-5 sm:p-7 md:p-10 w-full flex flex-col gap-6">
+            <h2 class="text-2xl sm:text-3xl font-black text-slate-900 flex items-start gap-3 leading-snug">
+                <span class="text-emerald-600">5.</span> Розглянь схему парової турбіни. Якої помилки припустився художник-ілюстратор? Поясни, чому турбіна не працюватиме.
+            </h2>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                <!-- Точний SVG-малюнок схеми парової турбіни зі скріншота 3 (+ перемикач виправленої схеми з лопатями) -->
+                <div class="lg:col-span-5 bg-white border-2 border-slate-300 rounded-2xl p-4 flex flex-col items-center gap-3">
+                    <svg viewBox="0 0 340 290" class="w-full max-w-[340px] h-auto">
+                        <defs>
+                            <linearGradient id="discFace" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#f8fafc"/>
+                                <stop offset="55%" stop-color="#e2e8f0"/>
+                                <stop offset="100%" stop-color="#94a3b8"/>
+                            </linearGradient>
+                            <linearGradient id="discRim" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" stop-color="#475569"/>
+                                <stop offset="40%" stop-color="#cbd5e1"/>
+                                <stop offset="80%" stop-color="#1e293b"/>
+                                <stop offset="100%" stop-color="#0f172a"/>
+                            </linearGradient>
+                            <linearGradient id="shaftGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" stop-color="#334155"/>
+                                <stop offset="35%" stop-color="#f1f5f9"/>
+                                <stop offset="75%" stop-color="#475569"/>
+                                <stop offset="100%" stop-color="#0f172a"/>
+                            </linearGradient>
+                        </defs>
+
+                        <!-- Задня частина валу (праворуч від диска) -->
+                        <path d="M170 132 L226 132 A10 20 0 0 1 226 172 L170 172 Z" fill="url(#shaftGrad)" stroke="#0f172a" stroke-width="2.2"/>
+
+                        <!-- Додаткові лопаті (спочатку ПРИХОВАНІ — відкриваються кнопкою, щоб показати виправлення!) -->
+                        <g id="turbine-blades" class="hidden">
+                            <g fill="#fbbf24" stroke="#92400e" stroke-width="2">
+                                <polygon points="158,36 174,30 182,48 164,54"/>
+                                <polygon points="184,54 202,54 204,76 188,76"/>
+                                <polygon points="200,86 220,92 218,116 198,110"/>
+                                <polygon points="204,132 224,140 220,164 200,156"/>
+                                <polygon points="196,178 214,190 206,212 188,200"/>
+                                <polygon points="178,218 194,234 180,250 166,234"/>
+                                <polygon points="148,244 158,264 138,268 130,250"/>
+                                <polygon points="114,44 104,26 124,22 134,40"/>
+                            </g>
+                            <!-- Стрілка обертання -->
+                            <path d="M98 110 A38 58 0 0 1 130 92" fill="none" stroke="#059669" stroke-width="3.5"/>
+                            <polygon points="138,94 123,85 126,100" fill="#059669"/>
+                        </g>
+
+                        <!-- Бічна товщина диска (обод) -->
+                        <ellipse cx="144" cy="152" rx="60" ry="104" fill="url(#discRim)" stroke="#0f172a" stroke-width="2.4"/>
+                        <!-- Лицьова гладка поверхня диска -->
+                        <ellipse cx="128" cy="152" rx="58" ry="104" fill="url(#discFace)" stroke="#0f172a" stroke-width="2.4"/>
+
+                        <!-- Маточина (потовщення навколо валу) -->
+                        <ellipse cx="128" cy="152" rx="18" ry="32" fill="#cbd5e1" stroke="#0f172a" stroke-width="2.2"/>
+                        <ellipse cx="118" cy="152" rx="16" ry="30" fill="#e2e8f0" stroke="#0f172a" stroke-width="2.2"/>
+
+                        <!-- Передня частина валу (ліворуч від диска) -->
+                        <path d="M52 132 L118 132 A10 20 0 0 1 118 172 L52 172 Z" fill="url(#shaftGrad)" stroke="#0f172a" stroke-width="2.2"/>
+                        <ellipse cx="52" cy="152" rx="9" ry="20" fill="#cbd5e1" stroke="#0f172a" stroke-width="2.2"/>
+
+                        <!-- Пара (хмарка струменя пари біля обода диска) -->
+                        <path d="M214 96 C206 86, 192 92, 194 102 C184 108, 190 124, 204 122 C208 132, 226 128, 224 116 C234 114, 232 98, 220 98 Z" fill="#ffffff" stroke="#334155" stroke-width="1.8"/>
+                        <path d="M200 106 Q208 102 214 110 M206 116 Q214 114 218 120" fill="none" stroke="#64748b" stroke-width="1.4"/>
+
+                        <!-- Сопло (трубка під кутом зверху справа) -->
+                        <g transform="translate(232, 82) rotate(-42)">
+                            <rect x="0" y="-7" width="40" height="14" rx="2" fill="#e2e8f0" stroke="#0f172a" stroke-width="2"/>
+                            <rect x="36" y="-10" width="12" height="20" rx="2" fill="#cbd5e1" stroke="#0f172a" stroke-width="2"/>
+                            <ellipse cx="0" cy="0" rx="3" ry="7" fill="#94a3b8" stroke="#0f172a" stroke-width="1.6"/>
+                        </g>
+
+                        <!-- Підписи та лінії-виноски точно як на скріншоті 3 -->
+                        <!-- Диск -->
+                        <text x="16" y="32" font-family="serif" font-weight="bold" font-size="24" fill="#0f172a">Диск</text>
+                        <line x1="68" y1="38" x2="128" y2="96" stroke="#0f172a" stroke-width="1.6"/>
+
+                        <!-- Пара -->
+                        <text x="176" y="34" font-family="serif" font-weight="bold" font-size="24" fill="#0f172a">Пара</text>
+                        <line x1="196" y1="42" x2="206" y2="94" stroke="#0f172a" stroke-width="1.6"/>
+
+                        <!-- Вал -->
+                        <text x="16" y="250" font-family="serif" font-weight="bold" font-size="24" fill="#0f172a">Вал</text>
+                        <line x1="56" y1="224" x2="78" y2="162" stroke="#0f172a" stroke-width="1.6"/>
+
+                        <!-- Сопло -->
+                        <text x="234" y="248" font-family="serif" font-weight="bold" font-size="24" fill="#0f172a">Сопло</text>
+                        <line x1="254" y1="222" x2="254" y2="78" stroke="#0f172a" stroke-width="1.6"/>
+                    </svg>
+
+                    <button onclick="toggleBlades(this)" class="btn-interactive bg-amber-50 hover:bg-amber-100 text-amber-950 border-2 border-amber-400 font-bold text-lg px-4 py-2 rounded-xl w-full transition">
+                        <i class="fa-solid fa-wrench mr-2"></i> Додати лопаті (показати правильну турбіну)
+                    </button>
+                </div>
+
+                <!-- Інтерактивний вибір помилки та повне пояснення -->
+                <div class="lg:col-span-7 space-y-5">
+                    <p class="text-xl sm:text-2xl font-extrabold text-slate-700">Якої помилки припустився художник-ілюстратор?</p>
+
+                    <div class="grid grid-cols-1 gap-3.5">
+                        <button onclick="checkChoice('5', false, this)" class="choice-5 btn-interactive bg-slate-50 hover:bg-emerald-50 border-2 border-slate-300 rounded-2xl p-4 text-left text-xl sm:text-2xl font-bold text-slate-900">
+                            1. Сопло розташоване занадто близько до диска.
+                        </button>
+                        <button onclick="checkChoice('5', true, this)" class="choice-5 btn-interactive bg-slate-50 hover:bg-emerald-50 border-2 border-slate-300 rounded-2xl p-4 text-left text-xl sm:text-2xl font-bold text-slate-900">
+                            2. На ободі диска відсутні лопаті (диск зображено гладким).
+                        </button>
+                        <button onclick="checkChoice('5', false, this)" class="choice-5 btn-interactive bg-slate-50 hover:bg-emerald-50 border-2 border-slate-300 rounded-2xl p-4 text-left text-xl sm:text-2xl font-bold text-slate-900">
+                            3. Вал повинен бути виготовлений з ізолятора, а не з металу.
+                        </button>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <span id="fb-5" class="text-xl md:text-2xl font-extrabold"></span>
+                        <button onclick="toggleSolution('sol-5')" class="btn-interactive bg-slate-800 hover:bg-slate-700 text-white font-bold text-xl px-6 py-2.5 rounded-xl ml-auto">
+                            <i class="fa-solid fa-file-pen mr-2"></i> Повна відповідь
+                        </button>
+                    </div>
+
+                    <div id="sol-5" class="hidden bg-emerald-50/70 border-2 border-emerald-400 rounded-2xl p-6 text-xl sm:text-2xl font-bold space-y-3 leading-relaxed text-slate-900">
+                        <p><strong>Помилка художника:</strong> на ободі диска парової турбіни <strong>не зображено лопатей</strong>.</p>
+                        <p><strong>Чому турбіна не працюватиме:</strong> струмінь пари, вириваючись із сопла з великою швидкістю, має тиснути на <strong>лопаті</strong>, закріплені по колу диска, щоб привести диск і вал в обертальний рух. Оскільки поверхня диска гладка (лопатей немає), пара просто обтікатиме диск і не зможе його розкрутити.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- ЗАВДАННЯ 6: РОЗВ’ЯЖИ ЗАДАЧУ (Скріншот 3)                  -->
+        <!-- ========================================================= -->
+        <section id="sec-6" class="physics-board rounded-3xl p-5 sm:p-7 md:p-10 w-full flex flex-col gap-6">
+            <h2 class="text-3xl md:text-4xl font-black text-slate-900 flex items-center gap-3 border-b-2 border-slate-200 pb-4">
+                <span class="text-rose-600">6.</span> Розв’яжи задачу.
+            </h2>
+
+            <div class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-5 sm:p-6 md:p-8 space-y-6">
+                <p class="text-2xl md:text-3xl font-extrabold text-slate-900 leading-relaxed">
+                    У посудині міститься вода масою $800\ \text{г}$ за температури $10\ ^\circ\text{C}$. У воду кидають шматок льоду масою $1,5\ \text{кг}$. Після встановлення теплової рівноваги в посудині стало $850\ \text{г}$ води. Визнач початкову температуру льоду. Теплоємністю посудини та втратами теплоти знехтуй.
+                </p>
+
+                <!-- Наочна схема теплообміну до задачі 6 -->
+                <div class="bg-white border-2 border-slate-300 rounded-2xl p-4 sm:p-5 flex justify-center">
+                    <svg viewBox="0 0 740 205" class="w-full max-w-[740px] h-auto">
+                        <!-- ДО ТЕПЛООБМІНУ -->
+                        <text x="170" y="24" text-anchor="middle" font-weight="900" font-size="18" fill="#334155">До теплообміну</text>
+
+                        <!-- Посудина з водою -->
+                        <rect x="28" y="48" width="136" height="134" rx="10" fill="#ffffff" stroke="#334155" stroke-width="2.8"/>
+                        <rect x="30" y="88" width="132" height="92" rx="8" fill="#7dd3fc" opacity="0.75"/>
+                        <text x="96" y="124" text-anchor="middle" font-weight="900" font-size="17" fill="#0c4a6e">Вода</text>
+                        <text x="96" y="146" text-anchor="middle" font-weight="800" font-size="15" fill="#0369a1">m₁ = 800 г</text>
+                        <text x="96" y="166" text-anchor="middle" font-weight="800" font-size="15" fill="#0369a1">t₁ = 10 °C</text>
+
+                        <!-- Знак плюс -->
+                        <text x="190" y="126" text-anchor="middle" font-weight="900" font-size="30" fill="#64748b">+</text>
+
+                        <!-- Шматок льоду -->
+                        <polygon points="222,74 304,74 322,56 240,56" fill="#f0f9ff" stroke="#0284c7" stroke-width="2.5"/>
+                        <rect x="222" y="74" width="82" height="82" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5"/>
+                        <polygon points="304,74 322,56 322,138 304,156" fill="#bae6fd" stroke="#0284c7" stroke-width="2.5"/>
+                        <text x="263" y="106" text-anchor="middle" font-weight="900" font-size="17" fill="#0c4a6e">Лід</text>
+                        <text x="263" y="128" text-anchor="middle" font-weight="800" font-size="15" fill="#0369a1">m₂ = 1,5 кг</text>
+                        <text x="263" y="148" text-anchor="middle" font-weight="900" font-size="15" fill="#e11d48">t₂ = ?</text>
+
+                        <!-- Стрілка переходу -->
+                        <line x1="352" y1="115" x2="412" y2="115" stroke="#475569" stroke-width="4.5"/>
+                        <polygon points="426,115 408,105 408,125" fill="#475569"/>
+                        <text x="386" y="96" text-anchor="middle" font-weight="800" font-size="13" fill="#475569">теплова</text>
+                        <text x="386" y="142" text-anchor="middle" font-weight="800" font-size="13" fill="#475569">рівновага</text>
+
+                        <!-- ПІСЛЯ ТЕПЛОВОЇ РІВНОВАГИ -->
+                        <text x="580" y="24" text-anchor="middle" font-weight="900" font-size="18" fill="#334155">Після теплової рівноваги</text>
+
+                        <rect x="462" y="42" width="236" height="142" rx="12" fill="#ffffff" stroke="#334155" stroke-width="2.8"/>
+                        <!-- Вода 850 г -->
+                        <rect x="464" y="96" width="232" height="86" rx="10" fill="#7dd3fc" opacity="0.78"/>
+                        <!-- Нерозтанувший лід 1,45 кг -->
+                        <rect x="498" y="64" width="164" height="44" rx="10" fill="#f0f9ff" stroke="#0284c7" stroke-width="2.4"/>
+                        <text x="580" y="91" text-anchor="middle" font-weight="900" font-size="15" fill="#0369a1">Лід (залишилося 1,45 кг)</text>
+                        <text x="580" y="138" text-anchor="middle" font-weight="900" font-size="17" fill="#0c4a6e">Вода: 850 г (Δm = 50 г розтало)</text>
+                        <rect x="526" y="150" width="108" height="26" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+                        <text x="580" y="168" text-anchor="middle" font-weight="900" font-size="15" fill="#047857">θ = 0 °C</text>
+                    </svg>
+                </div>
+
+                <!-- Поле перевірки відповіді -->
+                <div class="flex flex-wrap items-center gap-4 bg-white p-5 rounded-2xl border-2 border-slate-300 text-2xl font-bold">
+                    <span>Відповідь: $t_2 \approx$</span>
+                    <input type="text" id="ans-6" placeholder="-5,4" class="input-box w-36 text-3xl">
+                    <span>$^\circ\text{C}$</span>
+                    <span id="fb-6" class="text-xl md:text-2xl font-extrabold"></span>
+                    <div class="flex flex-wrap gap-3 ml-auto">
+                        <button onclick="checkTask('ans-6', -5.4, 0.2, 'fb-6', 'sol-6')" class="btn-interactive bg-sky-600 hover:bg-sky-700 text-white font-black text-xl px-6 py-3 rounded-xl shadow">Перевірити</button>
+                        <button onclick="toggleSolution('sol-6')" class="btn-interactive bg-slate-800 hover:bg-slate-700 text-white font-black text-xl px-6 py-3 rounded-xl shadow">
+                            <i class="fa-solid fa-file-pen mr-2"></i> Повне розв’язання
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Оформлене розв'язання задачі 6 -->
+                <div id="sol-6" class="hidden bg-white border-2 border-rose-400 rounded-2xl p-6 md:p-8 text-xl sm:text-2xl font-bold shadow-md">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                        <div class="lg:col-span-4 border-b-2 lg:border-b-0 lg:border-r-2 border-slate-400 pr-4 space-y-2">
+                            <p class="text-rose-700 font-black border-b border-slate-300 pb-1">Дано:</p>
+                            <p>$m_1 = 800\ \text{г} = 0,8\ \text{кг}$</p>
+                            <p>$t_1 = 10\ ^\circ\text{C}$</p>
+                            <p>$m_2 = 1,5\ \text{кг}$</p>
+                            <p>$m_{\text{в}} = 850\ \text{г} = 0,85\ \text{кг}$</p>
+                            <p>$c_{\text{в}} = 4200\ \frac{\text{Дж}}{\text{кг}\cdot^\circ\text{C}}$</p>
+                            <p>$c_{\text{л}} = 2100\ \frac{\text{Дж}}{\text{кг}\cdot^\circ\text{C}}$</p>
+                            <p>$\lambda = 332\,000\ \frac{\text{Дж}}{\text{кг}}$</p>
+                            <div class="border-t-2 border-slate-400 pt-3">
+                                <p>$t_2 - ?$</p>
+                            </div>
+                        </div>
+
+                        <div class="lg:col-span-8 space-y-3 leading-relaxed">
+                            <p class="text-rose-700 font-black">Розв’язання:</p>
+                            <p>1) Маса води збільшилася від $800\ \text{г}$ до $850\ \text{г}$, отже, частина льоду розтанула:</p>
+                            <p class="pl-4">$\Delta m = m_{\text{в}} - m_1 = 0,85\ \text{кг} - 0,8\ \text{кг} = 0,05\ \text{кг}$.</p>
+                            <p>Оскільки у посудині залишилися і вода, і лід ($1,5 - 0,05 = 1,45\ \text{кг}$), температура теплової рівноваги дорівнює $t = 0\ ^\circ\text{C}$.</p>
+
+                            <p>2) Вода охолола до $0\ ^\circ\text{C}$ та віддала кількість теплоти:</p>
+                            <p class="pl-4">$Q_{\text{відд}} = c_{\text{в}} m_1 (t_1 - 0) = 4200 \cdot 0,8 \cdot 10 = 33\,600\ \text{Дж}$.</p>
+
+                            <p>3) Ця теплота пішла на нагрівання всього льоду до $0\ ^\circ\text{C}$ ($Q_1 = c_{\text{л}} m_2 (0 - t_2)$) та плавлення його частини масою $\Delta m$ ($Q_2 = \lambda \Delta m$):</p>
+                            <p class="pl-4">$Q_2 = 332\,000 \cdot 0,05 = 16\,600\ \text{Дж}$.</p>
+
+                            <p>4) За рівнянням теплового балансу $Q_1 + Q_2 = Q_{\text{відд}}$:</p>
+                            <p class="pl-4">$Q_1 = Q_{\text{відд}} - Q_2 = 33\,600 - 16\,600 = 17\,000\ \text{Дж}$,</p>
+                            <p class="pl-4">$c_{\text{л}} m_2 (0 - t_2) = Q_1 \implies -t_2 = \dfrac{Q_1}{c_{\text{л}} m_2} = \dfrac{17\,000}{2100 \cdot 1,5} = \dfrac{17\,000}{3150} \approx 5,4\ ^\circ\text{C}$.</p>
+                            <p class="text-lg text-slate-600">(Примітка: якщо брати табличне значення $\lambda = 330\ \text{кДж/кг}$, також отримаємо $t_2 \approx -5,4\ ^\circ\text{C}$.) </p>
+
+                            <div class="bg-emerald-50 border-2 border-emerald-400 rounded-xl p-4 mt-3 text-emerald-950 font-black">
+                                Відповідь: початкова температура льоду $t_2 \approx -5,4\ ^\circ\text{C}$.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        // =========================================================
+        // МАСШТАБУВАННЯ ШРИФТУ ТА ПОВНОЕКРАННИЙ РЕЖИМ
+        // =========================================================
+        let baseFontSize = 17;
+
+        function changeFontSize(delta) {
+            baseFontSize = Math.min(23, Math.max(13, baseFontSize + delta));
+            document.documentElement.style.fontSize = baseFontSize + 'px';
+        }
+
+        function resetFontSize() {
+            baseFontSize = 17;
+            document.documentElement.style.fontSize = '17px';
+        }
+
+        function toggleFullscreen() {
+            try {
+                if (!document.fullscreenElement) {
+                    document.documentElement.requestFullscreen().catch(() => {});
+                } else if (document.exitFullscreen) {
+                    document.exitFullscreen();
+                }
+            } catch (e) {
+                console.log(e);
+            }
+        }
+
+        // =========================================================
+        // MATHJAX ТА НАВІГАЦІЯ
+        // =========================================================
+        function renderMath() {
+            if (window.MathJax && window.MathJax.typesetPromise) {
+                window.MathJax.typesetPromise().catch(err => console.log(err));
+            }
+        }
+
+        function scrollToSection(sectionId) {
+            const container = document.getElementById('main-scroll');
+            const target = document.getElementById(sectionId);
+            if (container && target) {
+                const topPos = target.offsetTop - container.offsetTop - 16;
+                container.scrollTo({ top: topPos, behavior: 'smooth' });
+            }
+        }
+
+        // =========================================================
+        // ВІДКРИТТЯ ФОРМУЛ (ЗАВДАННЯ 3) ТА ПОЯСНЕНЬ
+        // =========================================================
+        function revealFormula(btn) {
+            btn.classList.add('hidden');
+            if (btn.nextElementSibling) {
+                btn.nextElementSibling.classList.remove('hidden');
+                renderMath();
+            }
+        }
+
+        let allFormulasShown = false;
+        function revealAllFormulas() {
+            allFormulasShown = !allFormulasShown;
+            document.querySelectorAll('.formula-cover').forEach(btn => {
+                btn.classList.toggle('hidden', allFormulasShown);
+            });
+            document.querySelectorAll('.formula-answer').forEach(ans => {
+                ans.classList.toggle('hidden', !allFormulasShown);
+            });
+            renderMath();
+        }
+
+        function toggleSolution(solId) {
+            const solBlock = document.getElementById(solId);
+            if (solBlock) {
+                solBlock.classList.toggle('hidden');
+                renderMath();
+            }
+        }
+
+        function toggleBlades(btn) {
+            const blades = document.getElementById('turbine-blades');
+            const isHidden = blades.classList.toggle('hidden');
+            if (isHidden) {
+                btn.innerHTML = '<i class="fa-solid fa-wrench mr-2"></i> Додати лопаті (показати правильну турбіну)';
+            } else {
+                btn.innerHTML = '<i class="fa-solid fa-rotate-left mr-2"></i> Повернути початковий малюнок без лопатей';
+            }
+        }
+
+        // =========================================================
+        // ДОПОМІЖНІ ФУНКЦІЇ ПЕРЕВІРКИ ВІДПОВІДЕЙ
+        // =========================================================
+        function parseNum(str) {
+            if (!str) return NaN;
+            return parseFloat(String(str).trim().replace(/\s+/g, '').replace('−', '-').replace(',', '.'));
+        }
+
+        function setInputState(el, isCorrect) {
+            el.classList.remove('bg-sky-50', 'bg-rose-100', 'border-rose-500', 'text-rose-900', 'bg-emerald-100', 'border-emerald-500', 'text-emerald-900');
+            if (isCorrect) {
+                el.classList.add('bg-emerald-100', 'border-emerald-500', 'text-emerald-900');
+            } else {
+                el.classList.add('bg-rose-100', 'border-rose-500', 'text-rose-900');
+            }
+        }
+
+        function setFeedback(fbId, isCorrect, customText) {
+            const fb = document.getElementById(fbId);
+            if (!fb) return;
+            if (isCorrect) {
+                fb.className = 'text-xl md:text-2xl font-extrabold text-emerald-700';
+                fb.innerHTML = '<i class="fa-solid fa-circle-check mr-1.5"></i>' + (customText || 'Правильно! Молодець!');
+            } else {
+                fb.className = 'text-xl md:text-2xl font-extrabold text-rose-600';
+                fb.innerHTML = '<i class="fa-solid fa-circle-xmark mr-1.5"></i>' + (customText || 'Спробуй ще раз!');
+            }
+        }
+
+        // Перевірка завдань із вибором відповіді (4.1, 4.2, 4.5, 5)
+        function checkChoice(taskNum, isCorrect, btn) {
+            document.querySelectorAll('.choice-' + taskNum).forEach(b => {
+                b.classList.remove('bg-emerald-100', 'border-emerald-500', 'text-emerald-950', 'bg-rose-100', 'border-rose-500', 'text-rose-950');
+                b.classList.add('bg-white', 'border-slate-300', 'text-slate-800');
+            });
+            btn.classList.remove('bg-white', 'bg-slate-50', 'border-slate-300', 'text-slate-800');
+            if (isCorrect) {
+                btn.classList.add('bg-emerald-100', 'border-emerald-500', 'text-emerald-950');
+                setFeedback('fb-' + taskNum, true, 'Правильно! Чудова робота!');
+                const sol = document.getElementById('sol-' + taskNum);
+                if (sol) {
+                    sol.classList.remove('hidden');
+                    renderMath();
+                }
+            } else {
+                btn.classList.add('bg-rose-100', 'border-rose-500', 'text-rose-950');
+                setFeedback('fb-' + taskNum, false, 'Поміркуй ще раз або відкрий пояснення.');
+            }
+        }
+
+        // Перевірка трьох запитань до графіка 4.3
+        function checkTask43() {
+            const in1 = document.getElementById('ans-43-1');
+            const sel2 = document.getElementById('ans-43-2');
+            const sel3 = document.getElementById('ans-43-3');
+
+            const v1 = parseNum(in1.value);
+            const ok1 = !isNaN(v1) && Math.abs(v1 - 4) <= 0.05;
+            const ok2 = sel2.value === 'liquid-gas';
+            const ok3 = sel3.value === 'inc';
+
+            setInputState(in1, ok1);
+            setInputState(sel2, ok2);
+            setInputState(sel3, ok3);
+
+            if (ok1 && ok2 && ok3) {
+                setFeedback('fb-43', true, 'Усі три відповіді за графіком правильні!');
+                document.getElementById('sol-43').classList.remove('hidden');
+                renderMath();
+            } else {
+                setFeedback('fb-43', false, 'Перевір виділені поля та увімкни розмітку на графіку.');
+            }
+        }
+
+        // Універсальна перевірка числових відповідей (4.4 та 6)
+        function checkTask(inputId, expected, tolerance, fbId, solId) {
+            const input = document.getElementById(inputId);
+            const val = parseNum(input.value);
+            const isOk = !isNaN(val) && Math.abs(val - expected) <= tolerance;
+            setInputState(input, isOk);
+            setFeedback(fbId, isOk, isOk ? 'Правильно! Молодець!' : 'Перевір обчислення та знак температури / одиниці!');
+            if (isOk) {
+                const sol = document.getElementById(solId);
+                if (sol) {
+                    sol.classList.remove('hidden');
+                    renderMath();
+                }
+            }
+        }
+
+        window.onload = function () {
+            renderMath();
+        };
+    </script>
+</body>
+</html>
